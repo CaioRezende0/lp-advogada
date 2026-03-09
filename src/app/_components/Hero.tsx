@@ -1,61 +1,80 @@
-import dogImg from "../../../public/images/hero-dog.webp";
+import barberImg from "../../../public/images/barber.png";
 import Image from "next/image";
 import { MessageCircle } from "lucide-react";
 
 export function Hero() {
   return (
-    <section className="bg-[#E84C3D] text-white relative overflow-hidden">
-      <div>
+    <section className="relative bg-[#0F0F0F] text-white overflow-hidden">
+      {/* Background mobile */}
+      <div className="lg:hidden absolute inset-0">
         <Image
-          src={dogImg}
-          alt="Imagem de um cachorro feliz"
+          src={barberImg}
+          alt="Barbeiro realizando corte"
           fill
           sizes="100vw"
           quality={100}
           priority
-          className="object-cover opacity-60 lg:hidden"
+          className="object-cover opacity-40"
         />
-        <div className="absolute inset-0 bg-black opacity-50 md:hidden"></div>
+        <div className="absolute inset-0 bg-black/70"></div>
       </div>
 
-      <div className="container mx-auto pt-16 pb-16 md:pb-0 px-4 relative">
-        <article className="grid grid-cols-1 lg:grid-cols-2 gap-8 ">
-          <div className="space-y-6">
+      <div className="container mx-auto px-4 pt-20 pb-20 relative">
+        <article className="grid grid-cols-1 lg:grid-cols-2 items-center gap-12">
+          {/* Texto */}
+          <div className="space-y-6 max-w-xl">
+            <span className="text-[#C59D5F] font-semibold tracking-widest uppercase text-sm">
+              Barbearia Premium
+            </span>
+
             <h1
-              className="text-3xl md:text-4xl lg:text-5xl font-bold leading-10"
+              className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight"
               data-aos="fade-down"
             >
-              Seu pet merece cuidado, carinho e atenção especial
+              Corte Masculino <br />
+              <span className="text-[#C59D5F]">Com Estilo e Precisão</span>
             </h1>
-            <p className="lg:text-lg" data-aos="fade-right">
-              Na PetDev, entendemos que seu pet é mais do que um animal de
-              estimação - é um membro da família.
+
+            <p
+              className="text-gray-300 text-lg leading-relaxed"
+              data-aos="fade-right"
+            >
+              Experimente um atendimento profissional em um ambiente moderno.
+              Cortes clássicos e modernos para valorizar seu visual.
             </p>
+
+            {/* CTA */}
             <a
               target="_blank"
               href="#"
-              className="bg-green-500 px-5 py-2 rounded-md font-semibold flex items-center justify-center w-fit hover:scale-110 transition-transform duration-300"
+              className="inline-flex items-center gap-2 bg-[#C59D5F] text-black px-6 py-3 rounded-lg font-semibold hover:scale-105 hover:shadow-lg transition-all duration-300"
             >
-              <MessageCircle className="w-5 h-5 mr-2" />
-              Contato via WhatsApp
+              <MessageCircle className="w-5 h-5" />
+              Agendar pelo WhatsApp
             </a>
-            <div className="mt-8">
-              <p className="text-sm mb-4">
-                <b className="bg-black text-white px-2 py-1 rounded-md">5%</b>
-                de desconto para novos clientes!
+
+            {/* Oferta */}
+            <div className="flex items-center gap-3 pt-2">
+              <span className="bg-[#C59D5F] text-black text-xs font-bold px-3 py-1 rounded-full">
+                NOVO CLIENTE
+              </span>
+
+              <p className="text-sm text-gray-300">
+                Ganhe <b>5% de desconto</b> no primeiro corte
               </p>
             </div>
           </div>
 
-          <div className="hidden md:block h-full relative">
+          {/* Imagem desktop */}
+          <div className="hidden lg:block relative h-[500px]">
             <Image
-              src={dogImg}
-              alt="Imagem de um cachorro feliz"
-              className="object-contain"
+              src={barberImg}
+              alt="Barbeiro realizando corte"
               fill
-              sizes="(max-width: 768px) 0vw, 50vw"
+              sizes="50vw"
               quality={100}
               priority
+              className="object-contain"
             />
           </div>
         </article>

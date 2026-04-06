@@ -1,36 +1,53 @@
-import Image from "next/image";
 import {
   Facebook,
   Instagram,
   MapPin,
   Phone,
   MessageCircle,
+  Mail,
+  Clock,
+  ShieldCheck,
 } from "lucide-react";
 
-const brands = [
-  { name: "Uppercut Deluxe" },
-  { name: "Layrite" },
-  { name: "Reuzel" },
-  { name: "American Crew" },
-  { name: "Barber Mind" },
-  { name: "Don Alcides" },
+const practiceAreas = [
+  { name: "Direito Trabalhista" },
+  { name: "Direito Previdenciário" },
+  { name: "Direito Civil" },
+  { name: "Direito de Família" },
+  { name: "Direito do Consumidor" },
+  { name: "Direito Empresarial" },
 ];
 
 export function Footer() {
   return (
-    <section className="bg-[#0F0F0F] py-16 text-white">
+    <section className="bg-[#0B1F3A] py-16 text-white">
       <div className="container mx-auto px-4">
-        {/* Marcas */}
+        {/* Áreas de atuação */}
         <div className="border-b border-white/10 pb-10">
           <h4 className="text-3xl font-bold mb-10 text-center">
-            Produtos que Utilizamos
+            Áreas de Atuação
           </h4>
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
-            {brands.map((item, index) => (
+            {practiceAreas.map((item, index) => (
               <div
                 key={index}
-                className="bg-[#1A1A1A] border border-gray-800 rounded-xl py-6 flex items-center justify-center text-sm font-semibold text-gray-300 hover:border-[#C59D5F] hover:text-white transition"
+                className="
+                  bg-[#0F2A4A]
+                  border
+                  border-[#1E3A5F]
+                  rounded-xl
+                  py-6
+                  flex
+                  items-center
+                  justify-center
+                  text-sm
+                  font-semibold
+                  text-[#94A3B8]
+                  hover:border-[#C9A227]
+                  hover:text-white
+                  transition
+                "
               >
                 {item.name}
               </div>
@@ -39,23 +56,36 @@ export function Footer() {
         </div>
 
         {/* Conteúdo */}
-        <footer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 mt-12">
+        <footer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mt-12">
           {/* Marca */}
           <div>
-            <h3 className="text-2xl font-bold mb-3">Barbearia Prime</h3>
+            <h3 className="text-2xl font-bold mb-3">Escritório de Advocacia</h3>
 
-            <p className="text-gray-400 mb-5 leading-relaxed">
-              Estilo, tradição e precisão em cada corte. Oferecemos uma
-              experiência completa de cuidado masculino em um ambiente moderno e
-              profissional.
+            <p className="text-[#94A3B8] mb-5 leading-relaxed">
+              Atuamos com responsabilidade, ética e comprometimento, oferecendo
+              soluções jurídicas eficientes para proteger os direitos e
+              interesses de nossos clientes.
             </p>
 
             <a
-              href="#"
-              className="inline-flex items-center gap-2 bg-[#C59D5F] text-black px-5 py-3 rounded-lg font-semibold hover:scale-105 transition"
+              href="https://wa.me/5511999999999"
+              target="_blank"
+              className="
+                inline-flex
+                items-center
+                gap-2
+                bg-[#C9A227]
+                text-[#0B1F3A]
+                px-5
+                py-3
+                rounded-lg
+                font-semibold
+                hover:scale-105
+                transition
+              "
             >
               <MessageCircle className="w-5 h-5" />
-              Agendar no WhatsApp
+              Falar com um advogado
             </a>
           </div>
 
@@ -63,18 +93,38 @@ export function Footer() {
           <div>
             <h3 className="text-2xl font-bold mb-4">Contato</h3>
 
-            <div className="space-y-3 text-gray-400">
+            <div className="space-y-3 text-[#94A3B8]">
               <p className="flex items-center gap-2">
-                <Phone className="w-4 h-4" />
+                <Phone className="w-4 h-4 text-[#C9A227]" />
                 (11) 99999-9999
               </p>
 
               <p className="flex items-center gap-2">
-                <MapPin className="w-4 h-4" />
+                <MapPin className="w-4 h-4 text-[#C9A227]" />
                 Rua Exemplo, 123 - Centro
               </p>
 
-              <p>atendimento@barbeariaprime.com</p>
+              <p className="flex items-center gap-2">
+                <Mail className="w-4 h-4 text-[#C9A227]" />
+                contato@advocacia.com
+              </p>
+            </div>
+          </div>
+
+          {/* Horário */}
+          <div>
+            <h3 className="text-2xl font-bold mb-4">Atendimento</h3>
+
+            <div className="space-y-3 text-[#94A3B8]">
+              <p className="flex items-center gap-2">
+                <Clock className="w-4 h-4 text-[#C9A227]" />
+                Seg a Sex — 08:00 às 18:00
+              </p>
+
+              <p className="flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-[#C9A227]" />
+                Sigilo e atendimento profissional
+              </p>
             </div>
           </div>
 
@@ -82,21 +132,35 @@ export function Footer() {
           <div>
             <h3 className="text-2xl font-bold mb-4">Redes Sociais</h3>
 
-            <p className="text-gray-400 mb-4">
-              Acompanhe nosso trabalho e novidades.
+            <p className="text-[#94A3B8] mb-4">
+              Acompanhe conteúdos jurídicos e atualizações.
             </p>
 
             <div className="flex gap-4">
               <a
                 href="#"
-                className="bg-[#1A1A1A] p-3 rounded-full hover:bg-[#C59D5F] hover:text-black transition"
+                className="
+                  bg-[#0F2A4A]
+                  p-3
+                  rounded-full
+                  hover:bg-[#C9A227]
+                  hover:text-[#0B1F3A]
+                  transition
+                "
               >
                 <Facebook className="w-5 h-5" />
               </a>
 
               <a
                 href="#"
-                className="bg-[#1A1A1A] p-3 rounded-full hover:bg-[#C59D5F] hover:text-black transition"
+                className="
+                  bg-[#0F2A4A]
+                  p-3
+                  rounded-full
+                  hover:bg-[#C9A227]
+                  hover:text-[#0B1F3A]
+                  transition
+                "
               >
                 <Instagram className="w-5 h-5" />
               </a>
@@ -104,10 +168,35 @@ export function Footer() {
           </div>
         </footer>
 
-        {/* Copyright */}
-        <div className="border-t border-white/10 mt-12 pt-6 text-center text-gray-500 text-sm">
-          © {new Date().getFullYear()} Barbearia Prime — Todos os direitos
-          reservados.
+        {/* Linha legal obrigatória */}
+        <div
+          className="
+            border-t
+            border-white/10
+            mt-12
+            pt-6
+            text-center
+            text-[#64748B]
+            text-sm
+            space-y-2
+          "
+        >
+          <p>
+            © {new Date().getFullYear()} Escritório de Advocacia — Todos os
+            direitos reservados.
+          </p>
+
+          <p>Advogado Responsável: Nome do Advogado — OAB/SP 000000</p>
+
+          <div className="flex justify-center gap-6">
+            <a href="#" className="hover:text-[#C9A227] transition">
+              Política de Privacidade
+            </a>
+
+            <a href="#" className="hover:text-[#C9A227] transition">
+              Termos de Uso
+            </a>
+          </div>
         </div>
       </div>
     </section>

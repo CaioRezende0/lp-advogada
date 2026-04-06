@@ -4,49 +4,45 @@ import useEmblaCarousel from "embla-carousel-react";
 import {
   ChevronLeft,
   ChevronRight,
-  Scissors,
-  Sparkles,
-  User,
-  Clock,
+  FileText,
+  Scale,
+  AlertTriangle,
+  Briefcase,
   MessageCircle,
 } from "lucide-react";
 
 const services = [
   {
-    title: "Corte Masculino",
+    title: "Rescisão Trabalhista",
     description:
-      "Cortes modernos e clássicos realizados com técnica e precisão para valorizar seu estilo.",
-    duration: "40 min",
-    icon: <Scissors />,
+      "Análise completa da sua rescisão para garantir que todos os valores foram pagos corretamente.",
+    icon: <FileText />,
     linkText:
-      "Olá, vi no site sobre Corte Masculino e gostaria de agendar um horário.",
+      "Olá, vi no site sobre Rescisão Trabalhista e gostaria de falar com um advogado.",
   },
   {
-    title: "Barba Completa",
+    title: "Horas Extras",
     description:
-      "Modelagem profissional com toalha quente, navalha e finalização com produtos premium.",
-    duration: "30 min",
-    icon: <User />,
+      "Verificação de horas extras não pagas e cálculo correto dos valores devidos ao trabalhador.",
+    icon: <Scale />,
     linkText:
-      "Olá, vi no site sobre Barba Completa e gostaria de agendar um horário.",
+      "Olá, vi no site sobre Horas Extras e gostaria de tirar uma dúvida.",
   },
   {
-    title: "Combo Corte + Barba",
+    title: "Assédio Moral",
     description:
-      "Experiência completa para renovar seu visual com corte e barba perfeitamente alinhados.",
-    duration: "1h",
-    icon: <Sparkles />,
+      "Atendimento especializado para casos de assédio moral e pressão indevida no ambiente de trabalho.",
+    icon: <AlertTriangle />,
     linkText:
-      "Olá, vi no site sobre Combo Corte + Barba e gostaria de agendar um horário.",
+      "Olá, vi no site sobre Assédio Moral e gostaria de falar com um advogado.",
   },
   {
-    title: "Acabamento",
+    title: "FGTS e Verbas Rescisórias",
     description:
-      "Ajuste rápido para manter seu corte alinhado com acabamento na navalha.",
-    duration: "20 min",
-    icon: <Scissors />,
+      "Conferência de FGTS, férias, 13º salário e demais direitos trabalhistas não pagos corretamente.",
+    icon: <Briefcase />,
     linkText:
-      "Olá, vi no site sobre Acabamento e gostaria de mais informações.",
+      "Olá, vi no site sobre FGTS e Verbas Rescisórias e gostaria de mais informações.",
   },
 ];
 
@@ -69,20 +65,25 @@ export function Service() {
   }
 
   return (
-    <section className="bg-[#0F0F0F] py-20 text-white">
+    <section
+      className="bg-[#0B1F3A] py-20 text-white"
+      aria-labelledby="services-heading"
+    >
       <div className="container mx-auto px-4">
+        {/* Cabeçalho */}
         <div className="text-center mb-14">
-          <span className="text-[#C59D5F] uppercase tracking-widest text-sm">
-            Nossos Serviços
+          <span className="text-[#C9A227] uppercase tracking-widest text-sm">
+            Áreas de Atuação
           </span>
 
-          <h2 className="text-4xl font-bold mt-2">
-            Serviços de Barbearia Premium
+          <h2 id="services-heading" className="text-4xl font-bold mt-2">
+            Como Podemos Ajudar Você
           </h2>
 
-          <p className="text-gray-400 mt-4 max-w-2xl mx-auto">
-            Oferecemos serviços completos de barbearia para garantir estilo,
-            cuidado e confiança em cada atendimento.
+          <p className="text-gray-300 mt-4 max-w-2xl mx-auto">
+            Atuamos com foco em direito trabalhista, oferecendo suporte
+            especializado para trabalhadores que tiveram seus direitos
+            desrespeitados.
           </p>
         </div>
 
@@ -94,34 +95,60 @@ export function Service() {
                   key={index}
                   className="flex-[0_0_100%] min-w-0 md:flex-[0_0_calc(100%/3)] px-3"
                 >
-                  <article className="bg-[#1A1A1A] rounded-2xl p-6 space-y-5 h-full flex flex-col hover:border hover:border-[#C59D5F] transition">
+                  <article
+                    className="
+                      bg-[#1E3A5F] 
+                      rounded-2xl 
+                      p-6 
+                      space-y-5 
+                      h-full 
+                      flex 
+                      flex-col 
+                      border 
+                      border-[#27496D]
+                      hover:border-[#C9A227] 
+                      transition
+                    "
+                  >
                     <div className="flex items-start gap-4">
-                      <span className="text-[#C59D5F]">{item.icon}</span>
+                      <span className="text-[#C9A227]">{item.icon}</span>
 
                       <div>
                         <h3 className="font-bold text-xl">{item.title}</h3>
 
-                        <p className="text-gray-400 text-sm mt-1">
+                        <p className="text-gray-300 text-sm mt-1">
                           {item.description}
                         </p>
                       </div>
                     </div>
 
-                    <div className="border-t border-gray-700 pt-4 flex items-center justify-between mt-auto">
-                      <div className="flex items-center gap-2 text-sm text-gray-300">
-                        <Clock className="w-4 h-4" />
-                        <span>{item.duration}</span>
-                      </div>
-
+                    <div
+                      className="
+                      border-t 
+                      border-[#27496D] 
+                      pt-4 
+                      flex 
+                      items-center 
+                      justify-end 
+                      mt-auto
+                    "
+                    >
                       <a
                         href={`https://wa.me/5599999999999?text=${encodeURIComponent(
                           item.linkText,
                         )}`}
                         target="_blank"
-                        className="flex items-center gap-2 text-[#C59D5F] hover:text-white transition"
+                        className="
+                          flex 
+                          items-center 
+                          gap-2 
+                          text-[#C9A227] 
+                          hover:text-white 
+                          transition
+                        "
                       >
                         <MessageCircle className="w-5 h-5" />
-                        Agendar
+                        Falar com Advogado
                       </a>
                     </div>
                   </article>
@@ -130,18 +157,60 @@ export function Service() {
             </div>
           </div>
 
+          {/* Botão anterior */}
           <button
             onClick={scrollPrev}
-            className="bg-white flex items-center justify-center rounded-full shadow-lg w-10 h-10 absolute top-1/2 left-1 -translate-y-1/2 -translate-x-1/2 z-10"
+            className="
+              bg-[#1E3A5F] 
+              flex 
+              items-center 
+              justify-center 
+              rounded-full 
+              shadow-lg 
+              w-10 
+              h-10 
+              absolute 
+              top-1/2 
+              left-1 
+              -translate-y-1/2 
+              -translate-x-1/2 
+              z-10
+              border 
+              border-[#C9A227]
+              hover:bg-[#C9A227]
+              hover:text-[#0B1F3A]
+              transition
+            "
           >
-            <ChevronLeft className="w-6 h-6 text-gray-700" />
+            <ChevronLeft className="w-6 h-6" />
           </button>
 
+          {/* Botão próximo */}
           <button
             onClick={scrollNext}
-            className="bg-white flex items-center justify-center rounded-full shadow-lg w-10 h-10 absolute top-1/2 right-1 -translate-y-1/2 translate-x-1/2 z-10"
+            className="
+              bg-[#1E3A5F] 
+              flex 
+              items-center 
+              justify-center 
+              rounded-full 
+              shadow-lg 
+              w-10 
+              h-10 
+              absolute 
+              top-1/2 
+              right-1 
+              -translate-y-1/2 
+              translate-x-1/2 
+              z-10
+              border 
+              border-[#C9A227]
+              hover:bg-[#C9A227]
+              hover:text-[#0B1F3A]
+              transition
+            "
           >
-            <ChevronRight className="w-6 h-6 text-gray-700" />
+            <ChevronRight className="w-6 h-6" />
           </button>
         </div>
       </div>
